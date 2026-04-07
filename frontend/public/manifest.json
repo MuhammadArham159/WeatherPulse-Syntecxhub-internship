@@ -1,0 +1,20 @@
+{
+  "name": "WeatherPulse",
+  "short_name": "WeatherPulse",
+  "description": "Live weather forecast. Feel the weather, don't just see it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020812",
+  "theme_color": "#00D4FF",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "screenshots": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "form_factor": "wide" }
+  ],
+  "categories": ["weather", "utilities"],
+  "lang": "en"
+}

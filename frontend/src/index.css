@@ -1,0 +1,522 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   WEATHERPULSE v4 — PRODUCTION DESIGN SYSTEM
+   Cinematic. Immersive. Live.
+═══════════════════════════════════════════════════════ */
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; }
+body {
+  font-family:'Syne', sans-serif;
+  background:#020812;
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+#root { min-height:100vh; }
+
+/* ═══════════════════════════════════════════════════════
+   WEATHER BACKGROUNDS — ALL position:absolute (inside .wp-hero)
+   Background scrolls AWAY with the hero — does NOT persist
+═══════════════════════════════════════════════════════ */
+.wp-bg {
+  position:absolute; inset:0; z-index:0;
+  transition:background 3.2s cubic-bezier(0.4,0,0.2,1);
+  will-change:background;
+}
+
+/* ── CLEAR DAY — bright azure sky, warm sun glow top-right ── */
+.bg-day {
+  background:
+    radial-gradient(ellipse 55% 48% at 80% 10%, rgba(255,235,130,0.92) 0%, rgba(255,200,60,0.6) 20%, transparent 55%),
+    radial-gradient(ellipse 75% 60% at 85% 5%,  rgba(255,170,40,0.5)  0%, transparent 50%),
+    radial-gradient(ellipse 40% 35% at 10% 95%, rgba(30,90,200,0.18)  0%, transparent 48%),
+    linear-gradient(175deg,
+      #6EC6F0 0%, #4BAEE8 8%, #2E96D8 16%,
+      #1A7EC0 26%, #1268A8 38%,
+      #0C5090 52%, #07365E 68%,
+      #041E38 84%, #020C1E 100%);
+}
+
+/* ── SUNRISE — dramatic pink-orange-purple dawn ── */
+.bg-sunrise {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 102%, rgba(255,160,50,0.78)  0%, rgba(255,80,30,0.5)  30%, transparent 58%),
+    radial-gradient(ellipse 45% 40% at 50% 98%,  rgba(255,220,100,0.55) 0%, transparent 45%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(200,60,100,0.22)  0%, transparent 55%),
+    linear-gradient(178deg,
+      #05061A 0%, #0E0C2C 14%, #221038 26%,
+      #3E1432 40%, #6A1E20 54%,
+      #A83A14 66%, #D86620 78%, #F09838 88%, #FFD070 96%, #FFE898 100%);
+}
+
+/* ── SUNSET — deep crimson golden hour ── */
+.bg-sunset {
+  background:
+    radial-gradient(ellipse 72% 62% at 72% 100%, rgba(255,145,25,0.82)  0%, transparent 55%),
+    radial-gradient(ellipse 52% 44% at 85% 90%,  rgba(225,55,15,0.55)   0%, transparent 50%),
+    radial-gradient(ellipse 42% 36% at 22% 75%,  rgba(175,35,95,0.32)   0%, transparent 44%),
+    radial-gradient(ellipse 30% 25% at 50% 80%,  rgba(255,200,80,0.28)  0%, transparent 40%),
+    linear-gradient(174deg,
+      #04060E 0%, #08090E 10%, #14101A 22%,
+      #2C1218 34%, #5A1810 48%,
+      #983210 62%, #C85818 74%, #E8861E 84%, #F8AA3A 92%, #FFCE60 100%);
+}
+
+/* ── NIGHT — deep space, near-black ── */
+.bg-night {
+  background:
+    radial-gradient(ellipse 30% 26% at 72% 13%, rgba(230,240,255,0.05) 0%, transparent 40%),
+    radial-gradient(ellipse 55% 46% at 72% 13%, rgba(140,170,255,0.03) 0%, transparent 55%),
+    radial-gradient(ellipse 25% 22% at 10% 68%, rgba(70,110,200,0.04)  0%, transparent 42%),
+    linear-gradient(174deg,
+      #000205 0%, #010510 12%, #030A1E 24%,
+      #050D28 38%, #040B22 52%,
+      #030818 68%, #020612 84%, #010408 100%);
+}
+
+/* ── RAIN — steel-blue moody overcast ── */
+.bg-rain {
+  background:
+    radial-gradient(ellipse 82% 52% at 25% 5%,  rgba(65,115,170,0.30) 0%, transparent 56%),
+    radial-gradient(ellipse 55% 42% at 75% 10%, rgba(45,85,135,0.20)  0%, transparent 52%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(30,60,100,0.12)  0%, transparent 48%),
+    linear-gradient(172deg,
+      #080E16 0%, #0C1620 12%, #141E2C 24%,
+      #182636 38%, #142032 52%,
+      #0E1828 68%, #09101E 84%, #050810 100%);
+}
+
+/* ── STORM — near-black electric ── */
+.bg-storm {
+  background:
+    radial-gradient(ellipse 46% 34% at 52% 28%, rgba(135,120,48,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 62% 44% at 25% 45%, rgba(78,78,28,0.07)   0%, transparent 55%),
+    linear-gradient(174deg,
+      #010103 0%, #030306 12%, #060610 24%,
+      #090914 38%, #060610 52%,
+      #040409 68%, #020206 84%, #010103 100%);
+}
+
+/* ── SNOW — pale arctic shimmer ── */
+.bg-snow {
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 0%,  rgba(218,240,255,0.68) 0%, transparent 56%),
+    radial-gradient(ellipse 88% 65% at 15% 25%, rgba(178,212,242,0.35) 0%, transparent 62%),
+    radial-gradient(ellipse 45% 40% at 80% 60%, rgba(160,200,235,0.20) 0%, transparent 50%),
+    linear-gradient(175deg,
+      #EEF6FF 0%, #DAECF8 12%, #C2DCEE 26%,
+      #AACCE4 42%, #90B8D4 56%,
+      #7AA4C2 72%, #5E8EB0 86%, #48789A 100%);
+}
+
+/* ── CLOUDY — overcast grey-blue ── */
+.bg-cloudy {
+  background:
+    radial-gradient(ellipse 86% 58% at 36% 5%,  rgba(150,178,208,0.40) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 42% at 70% 20%, rgba(112,145,175,0.24) 0%, transparent 56%),
+    radial-gradient(ellipse 35% 28% at 50% 70%, rgba(80,110,145,0.14)  0%, transparent 46%),
+    linear-gradient(172deg,
+      #242E38 0%, #1C2630 12%, #162030 24%,
+      #111A28 38%, #0C1422 52%,
+      #080E1A 68%, #050914 84%, #020610 100%);
+}
+
+/* ── MIST — silver-grey atmospheric ── */
+.bg-mist {
+  background:
+    radial-gradient(ellipse 108% 70% at 50% 0%, rgba(208,218,228,0.65) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 20% 40%, rgba(180,195,210,0.30) 0%, transparent 50%),
+    linear-gradient(175deg,
+      #9AADB8 0%, #88A0AE 16%, #769098 30%,
+      #648090 44%, #527082 58%,
+      #406070 74%, #2E4E5A 88%, #223C46 100%);
+}
+
+/* ═══════════════════════════════════════════════════════
+   VIGNETTE — lighter for day, heavier for night
+   Uses CSS classes toggled by theme data attribute
+═══════════════════════════════════════════════════════ */
+.wp-vignette {
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  /* Base vignette — sides & bottom only, top stays light */
+  background:
+    linear-gradient(0deg,
+      rgba(0,0,0,0.82) 0%,
+      rgba(0,0,0,0.48) 20%,
+      rgba(0,0,0,0.18) 42%,
+      rgba(0,0,0,0.04) 62%,
+      rgba(0,0,0,0)    80%),
+    linear-gradient(90deg,
+      rgba(0,0,0,0.55) 0%,
+      rgba(0,0,0,0.22) 26%,
+      rgba(0,0,0,0)    50%),
+    linear-gradient(270deg,
+      rgba(0,0,0,0.38) 0%,
+      rgba(0,0,0,0)    40%);
+  transition:opacity 2s ease;
+}
+
+/* Day theme — reduce vignette dramatically so sky looks bright */
+.vignette-day {
+  background:
+    linear-gradient(0deg,
+      rgba(0,0,0,0.75) 0%,
+      rgba(0,0,0,0.40) 18%,
+      rgba(0,0,0,0.10) 38%,
+      rgba(0,0,0,0)    55%),
+    linear-gradient(90deg,
+      rgba(0,0,0,0.45) 0%,
+      rgba(0,0,0,0.12) 30%,
+      rgba(0,0,0,0)    55%);
+}
+
+/* Snow theme — very light vignette */
+.vignette-snow {
+  background:
+    linear-gradient(0deg,
+      rgba(0,20,40,0.55) 0%,
+      rgba(0,20,40,0.20) 30%,
+      rgba(0,0,0,0)      55%),
+    linear-gradient(90deg,
+      rgba(0,20,40,0.32) 0%,
+      rgba(0,0,0,0)      45%);
+}
+
+.wp-grain {
+  position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+}
+
+.wp-particles { position:absolute; inset:0; z-index:4; pointer-events:none; }
+
+/* ═══════════════════════════════════════════════════════
+   GLASS SYSTEM
+═══════════════════════════════════════════════════════ */
+.glass {
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.13);
+  backdrop-filter:blur(28px) saturate(200%);
+  -webkit-backdrop-filter:blur(28px) saturate(200%);
+  border-radius:20px;
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.30),
+    0 2px 8px  rgba(0,0,0,0.20),
+    inset 0 1.5px 0 rgba(255,255,255,0.15),
+    inset 0 -1px  0 rgba(0,0,0,0.10);
+  transition:background 0.25s, border-color 0.25s;
+}
+.glass:hover { background:rgba(255,255,255,0.10); border-color:rgba(255,255,255,0.18); }
+
+.glass-sm {
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.10);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-radius:16px;
+  box-shadow:0 4px 22px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.glass-xs {
+  background:rgba(255,255,255,0.072);
+  border:1px solid rgba(255,255,255,0.10);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:14px;
+  box-shadow:0 3px 14px rgba(0,0,0,0.22);
+  transition:background 0.2s, border-color 0.2s;
+}
+.glass-xs:hover { background:rgba(255,255,255,0.11); border-color:rgba(255,255,255,0.16); }
+
+/* ═══════════════════════════════════════════════════════
+   TYPOGRAPHY SYSTEM
+═══════════════════════════════════════════════════════ */
+.t-city {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(26px,3.8vw,50px);
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-1.5px;
+  line-height:1;
+  text-shadow:0 2px 28px rgba(0,0,0,0.45);
+}
+.t-country {
+  font-family:'DM Mono',monospace;
+  font-size:clamp(10px,1.3vw,13px);
+  font-weight:300;
+  color:rgba(255,255,255,0.52);
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+  margin-top:5px;
+}
+.t-temp {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(90px,14vw,168px);
+  font-weight:200;
+  color:#fff;
+  letter-spacing:-10px;
+  line-height:0.88;
+  text-shadow:0 0 80px rgba(255,255,255,0.08);
+}
+.t-unit {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(30px,4.5vw,52px);
+  font-weight:200;
+  color:rgba(255,255,255,0.52);
+}
+.t-desc {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(14px,1.7vw,20px);
+  font-weight:500;
+  color:rgba(255,255,255,0.78);
+  text-transform:capitalize;
+  letter-spacing:0.2px;
+}
+.t-label {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  font-weight:400;
+  color:rgba(255,255,255,0.38);
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+}
+.t-value {
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  color:rgba(255,255,255,0.92);
+}
+.t-time {
+  font-family:'DM Mono',monospace;
+  font-size:clamp(20px,3.5vw,48px);
+  font-weight:300;
+  color:#fff;
+  letter-spacing:-1px;
+  line-height:1;
+}
+.t-date {
+  font-family:'DM Mono',monospace;
+  font-size:clamp(9px,1.1vw,12px);
+  font-weight:300;
+  color:rgba(255,255,255,0.42);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════════════════ */
+.wp-shell {
+  position:relative;
+  z-index:10;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ── Sticky header ── */
+.wp-header {
+  position:sticky; top:0; z-index:200;
+  display:flex; align-items:center; gap:12px;
+  padding:12px 24px;
+  background:rgba(0,0,0,0.26);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  flex-shrink:0;
+  height:62px;
+}
+
+/* ── Hero — contains background, scrolls away ── */
+.wp-hero {
+  position:relative;
+  overflow:hidden;
+  min-height:calc(100vh - 62px);
+  display:grid;
+  grid-template-columns:1fr auto;
+  grid-template-rows:1fr auto;
+  gap:0;
+}
+
+/* ── Forecast section — dark, scrolls over hero ── */
+.wp-forecast-section {
+  position:relative;
+  z-index:30;
+  background:linear-gradient(180deg, rgba(2,8,18,0) 0px, rgba(2,8,18,0.96) 50px, #020812 100%);
+  padding:0 28px 56px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.wp-forecast-section::after {
+  content:'';
+  position:absolute;
+  top:50px; left:0; right:0; bottom:0;
+  background:#020812;
+  z-index:-1;
+}
+
+/* ── Section label ── */
+.section-label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.section-label-bar {
+  width:3px; height:14px;
+  border-radius:2px;
+}
+.section-label-text {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  font-weight:400;
+  color:rgba(255,255,255,0.4);
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+
+/* ── Hourly scroll ── */
+.hourly-scroll {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:2px 0 8px;
+}
+.hourly-scroll::-webkit-scrollbar { display:none; }
+
+/* ── Forecast grid ── */
+.forecast-strip {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+}
+
+/* ── Skeleton loader ── */
+.skeleton {
+  background:linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.10) 50%,
+    rgba(255,255,255,0.04) 75%);
+  background-size:600px 100%;
+  animation:wp-shimmer 1.8s infinite linear;
+  border-radius:12px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH BAR
+═══════════════════════════════════════════════════════ */
+.wp-search-wrap {
+  position:relative;
+  width:100%;
+  max-width:480px;
+}
+
+.wp-search-bar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:50px;
+  padding:9px 16px;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 4px 20px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition:background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.wp-search-bar:focus-within {
+  background:rgba(255,255,255,0.14);
+  border-color:rgba(78,202,165,0.55);
+  box-shadow:0 4px 24px rgba(0,0,0,0.28), 0 0 0 3px rgba(78,202,165,0.1), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+.wp-search-input {
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:#fff;
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  font-weight:400;
+  letter-spacing:0.2px;
+  min-width:0;
+}
+.wp-search-input::placeholder { color:rgba(255,255,255,0.36); }
+
+.wp-search-divider {
+  width:1px; height:18px;
+  background:rgba(255,255,255,0.15);
+  margin:0 4px;
+  flex-shrink:0;
+}
+
+.wp-search-dropdown {
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0; right:0;
+  z-index:300;
+  background:rgba(6,14,30,0.96);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:18px;
+  backdrop-filter:blur(32px);
+  -webkit-backdrop-filter:blur(32px);
+  overflow:hidden;
+  box-shadow:0 16px 48px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
+  animation:wp-dropdown-in 0.18s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ═══════════════════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════════════════ */
+@keyframes wp-fade-up     { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes wp-fade-in     { from{opacity:0} to{opacity:1} }
+@keyframes wp-float       { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+@keyframes wp-float-slow  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes wp-spin        { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes wp-spin-rev    { from{transform:rotate(0deg)} to{transform:rotate(-360deg)} }
+@keyframes wp-shimmer     { 0%{background-position:-600px 0} 100%{background-position:600px 0} }
+@keyframes wp-ray-spin    { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes wp-moon-glow   { 0%,100%{filter:drop-shadow(0 0 20px rgba(210,225,255,0.28))} 50%{filter:drop-shadow(0 0 38px rgba(210,225,255,0.52))} }
+@keyframes wp-lightning   { 0%,80%,86%,100%{opacity:0} 81%,84%{opacity:1} 82.5%{opacity:0.08} }
+@keyframes wp-breathe     { 0%,100%{opacity:0.55} 50%{opacity:1} }
+@keyframes wp-pulse-draw  { from{stroke-dashoffset:520} to{stroke-dashoffset:0} }
+@keyframes wp-dropdown-in { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes wp-clock-in    { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+@keyframes wp-stat-in     { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes wp-scroll-hint { 0%,100%{opacity:0.2;transform:translateX(-50%) translateY(0)} 50%{opacity:0.6;transform:translateX(-50%) translateY(5px)} }
+
+.anim-fade-up   { animation:wp-fade-up  0.75s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-fade-in   { animation:wp-fade-in  0.65s ease both; }
+.anim-float     { animation:wp-float    6s ease-in-out infinite; }
+.anim-breathe   { animation:wp-breathe  3.5s ease-in-out infinite; }
+
+.d1{animation-delay:0.07s} .d2{animation-delay:0.14s} .d3{animation-delay:0.22s}
+.d4{animation-delay:0.30s} .d5{animation-delay:0.40s} .d6{animation-delay:0.52s}
+.d7{animation-delay:0.65s}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media (max-width:900px) {
+  .wp-header { padding:10px 18px; height:58px; }
+  .wp-hero { grid-template-columns:1fr; min-height:auto; }
+  .wp-forecast-section { padding:0 18px 40px; }
+}
+@media (max-width:600px) {
+  .wp-hero { min-height:auto; }
+  .wp-forecast-section { padding:0 14px 36px; }
+  .forecast-strip { grid-template-columns:repeat(5,minmax(58px,1fr)); gap:6px; }
+  .t-temp { letter-spacing:-7px; }
+}
+@media (max-width:380px) {
+  .forecast-strip { grid-template-columns:repeat(5,minmax(50px,1fr)); gap:4px; }
+}
